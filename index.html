@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe-Lernpfad Bez</title>
+<meta name="claude:search" content="Interaktiver Mathematik-Lernpfad für die Bezirksschule (Sekundarstufe I, Schweiz) vom Fundament bis zum ersten Semester der 3. Klasse. Man arbeitet Station für Station mit zufällig erzeugten Übungsaufgaben, Tipps, Musterlösungen und einem Lücken-Check; dazu ein Überblick mit Regeln und ein Schema zum Problemlösen. Gestaltet wie ein kariertes Rechenheft mit blauer Tinte und rotem Korrekturstift.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ermutigend und klar wie eine gute Nachhilfelehrperson, kurz und konkret
+   IDEA: ein kariertes Rechenheft, durch das ein Lernpfad von Station zu Station führt
+   PICTURE: die Stationenkarte selbst, ein Weg mit Stationen und Fortschritt als Füllstand
+   COLOUR and TYPE: Papier mit Karo, Tintenblau dominant, Korrekturrot als Akzent, Leuchtstift-Gelb; Kalam + Atkinson Hyperlegible
+   LAYOUT: blaues Kopfband mit Navigation, darunter eine ruhige Spalte bis 860px, auf dem Handy alles untereinander */
+:root{color-scheme:light;--paper:#fbfaf5;--grid:rgba(31,60,136,.09);--ink:#1b2233;--muted:#565f73;--blue:#1f3c88;--onblue:#fff;--red:#c8283a;--green:#1e7f47;--hl:#fff0a3;--card:#fff;--line:#d6dae5}
+:root[data-theme=dark]{color-scheme:dark;--paper:#10182b;--grid:rgba(190,205,255,.06);--ink:#e8ecf6;--muted:#a7b0c6;--blue:#8fb0ff;--onblue:#0d1530;--red:#ff7a88;--green:#62d394;--hl:rgba(255,214,90,.16);--card:#18223b;--line:#2d3a5c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#10182b;--grid:rgba(190,205,255,.06);--ink:#e8ecf6;--muted:#a7b0c6;--blue:#8fb0ff;--onblue:#0d1530;--red:#ff7a88;--green:#62d394;--hl:rgba(255,214,90,.16);--card:#18223b;--line:#2d3a5c}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/20px 20px;background-color:var(--paper);min-height:100vh}
+h1,h2,h3{font-family:Kalam,"Comic Sans MS",cursive;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:26px}h3{font-size:20px}
+a{color:var(--blue)}sup{font-size:.7em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:var(--onblue);padding:18px max(5vw,16px) 0}
+.top .in{max-width:860px;margin:0 auto}
+.brand{font-family:Kalam,cursive;font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0}
+.brand small{display:block;font:15px/1.4 "Atkinson Hyperlegible",sans-serif;opacity:.85;margin-top:2px}
+.tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:var(--onblue);text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:700;min-height:44px;opacity:.85}
+.tabs a.on{background:var(--paper);color:var(--blue);opacity:1}
+.tabs a:focus-visible{outline:3px solid var(--hl);outline-offset:-3px}
+</style>
+<header class="top"><div class="in">
+<p class="brand">Mathe-Lernpfad Bez<small>Vom Fundament bis zum Ende des 1. Semesters der 3. Bez</small></p>
+<nav class="tabs" aria-label="Bereiche"><a href="#lernpfad" data-v="lernpfad">Lernpfad</a><a href="#check" data-v="check">Lücken-Check</a><a href="#blatt" data-v="blatt">Auf Papier</a><a href="#ueberblick" data-v="ueberblick">Überblick</a><a href="#schema" data-v="schema">Problemlösen</a></nav>
+</div></header>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:26px max(5vw,16px) 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid var(--blue);background:var(--card);color:var(--blue);font:700 16px "Atkinson Hyperlegible",sans-serif;text-decoration:none;cursor:pointer}
+.btn.pr{background:var(--blue);color:var(--onblue)}
+.btn.ghost{border-color:var(--line)}
+.btn.off{opacity:.45;pointer-events:none}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,.st a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.intro p{max-width:65ch}
+.how{margin:0 0 16px;padding-left:1.3em}.how li{margin:4px 0}
+.sum{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.bar{flex:1 1 220px;height:12px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .5s}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted)}
+.stage{margin-top:34px}
+.stage h2 b,.ov h2 b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:var(--onblue);font-size:22px;margin-right:6px;vertical-align:middle}
+.why{color:var(--muted);margin:0 0 12px;max-width:65ch}
+.path{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px dashed var(--line);margin-left:18px}
+.st{position:relative;margin:0 0 12px}
+.st a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:64px}
+.st a:hover{border-color:var(--blue)}
+.dot{position:absolute;left:-35px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--paper);border:3px solid var(--line)}
+.st.go .dot{border-color:var(--blue)}.st.ok .dot{background:var(--green);border-color:var(--green)}.st.gap .dot,.st.re .dot{border-color:var(--red)}
+.sid{font:700 14px "Atkinson Hyperlegible",sans-serif;color:var(--blue);border:2px solid var(--blue);border-radius:8px;padding:2px 6px}
+.tx strong{display:block;font-size:17px}.tx small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
+.mini{display:block;height:6px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}.mini i{display:block;height:100%;background:var(--green)}
+.tag{font-size:13px;font-weight:700;white-space:nowrap;color:var(--muted)}
+.st.ok .tag{color:var(--green)}.st.gap .tag,.st.re .tag{color:var(--red)}
+.reset{margin-top:40px}
+@media(max-width:520px){.st a{grid-template-columns:auto minmax(0,1fr)}.tag{grid-column:2}}
+</style>
+<main id="view"><noscript>Diese Lernumgebung braucht JavaScript.</noscript></main>
+
+<style>
+.back{display:inline-block;margin-bottom:14px;font-weight:700;min-height:44px;padding-top:10px}
+.mh p{color:var(--muted);margin:0 0 6px;max-width:65ch}
+.mh .sid{display:inline-block;margin-bottom:8px}
+.merk{background:var(--hl);border-radius:4px 14px 14px 4px;border-left:6px solid var(--blue);padding:16px 18px 10px;margin:20px 0}
+.merk h2{font-size:22px}.merk ul{margin:0;padding-left:1.2em}.merk li{margin:0 0 8px}
+details.ex{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:4px 16px;margin-bottom:20px}
+details.ex summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.task{background:var(--card);border:2px solid var(--blue);border-radius:16px;padding:18px;box-shadow:0 6px 0 var(--line)}
+.dots{display:flex;align-items:center;gap:6px;margin-bottom:12px;font-size:14px;color:var(--muted)}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--green)}.dots i.f{background:var(--green)}.dots span{margin-left:6px}
+.from{font-size:14px;color:var(--muted);margin-bottom:10px;font-weight:700}
+.qq{font-size:19px;line-height:1.6;margin-bottom:14px}
+.ins{display:flex;flex-wrap:wrap;gap:10px 16px}
+.in{display:flex;align-items:center;gap:8px;flex:1 1 200px}
+.in span{font-weight:700;white-space:nowrap}
+.in input{flex:1;min-width:0;font:18px "Atkinson Hyperlegible",sans-serif;padding:10px 12px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.in em{font-style:normal;white-space:nowrap;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 17px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fb{margin-top:14px;font-weight:700;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}.fb.warn{color:var(--muted)}
+.tipbox:not(:empty),.solbox:not(:empty){margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1.5px dashed var(--line)}
+.solbox ol{margin:6px 0 0;padding-left:1.3em}.solbox li{margin:4px 0}
+.nextst{display:inline-block;margin-top:22px;font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.15;margin:0 .12em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.gr{width:min(100%,280px);display:block;margin:4px 0 14px;background:var(--paper);border-radius:8px}
+.gr .gl{stroke:var(--line);stroke-width:.05}.gr .ax{stroke:var(--muted);stroke-width:.09}
+.gr .pt{fill:var(--red)}.gr .pl{font:700 1.1px "Atkinson Hyperlegible",sans-serif;fill:var(--ink)}
+.sk{width:min(100%,340px);display:block;margin:4px 0 14px}
+.sk line,.sk path{stroke:var(--ink);stroke-width:2;fill:none}.sk .pa{stroke:var(--blue);stroke-width:3}
+.sk text{font:700 14px "Atkinson Hyperlegible",sans-serif;fill:var(--ink)}
+.res{margin-top:24px}.rec{font-size:18px;background:var(--hl);padding:12px 14px;border-radius:12px}
+.rl{list-style:none;padding:0;margin:14px 0}.rl li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rl li span{font-weight:700;width:22px}.rl .y span{color:var(--green)}.rl .n span{color:var(--red)}
+.ov{margin-top:30px}.ov h3{margin-top:18px}.ov ul{margin:0 0 6px;padding-left:1.2em}.ov li{margin:3px 0}
+.ovm{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.ovm h3{margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.steps{list-style:none;padding:0;margin:20px 0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px 10px 68px;margin-bottom:12px}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:40px;height:40px;border-radius:50%;background:var(--blue);color:var(--onblue);font:700 24px Kalam,cursive;display:grid;place-items:center}
+.steps h3{margin:0 0 2px}.steps .lead{color:var(--muted);margin:0 0 6px;font-style:italic}
+.steps ul{margin:0;padding-left:1.1em}.steps li li{margin:3px 0}
+.stuck{background:var(--hl);border-radius:14px;padding:14px 18px}
+.worked{background:var(--card);border:2px solid var(--blue);border-radius:16px;padding:16px 18px;margin-top:20px}
+.worked dl{margin:0}.worked dt{font-weight:700;margin-top:10px;color:var(--blue)}.worked dd{margin:2px 0 0}
+select{font:17px "Atkinson Hyperlegible",sans-serif;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.pbox{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0}
+.prow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.prow input{font:700 20px "Atkinson Hyperlegible",sans-serif;letter-spacing:.06em;text-transform:uppercase;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);width:11em}
+.sheet{background:#fff;color:#1b2233;border:1.5px solid var(--line);border-radius:6px;padding:22px 24px;margin-top:18px}
+.sheet .shd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid #1b2233;padding-bottom:10px;margin-bottom:6px}
+.sheet .code{font:700 26px "Atkinson Hyperlegible",sans-serif;letter-spacing:.08em;border:2.5px solid #1b2233;border-radius:8px;padding:2px 10px}
+.sheet .nm{display:flex;gap:24px;flex-wrap:wrap;margin:10px 0 4px}.sheet .nm span{border-bottom:1px solid #1b2233;min-width:180px;display:inline-block}
+.sheet ol{padding-left:1.4em}.sheet li{padding:12px 0 18px;border-bottom:1px dashed #c9ced9;break-inside:avoid}
+.sheet .gr,.sheet .sk{background:#fff}.sheet .gr .gl{stroke:#d6dae5}.sheet .gr .ax{stroke:#565f73}.sheet .gr .pl,.sheet .sk text{fill:#1b2233}.sheet .sk line,.sheet .sk path{stroke:#1b2233}
+.pq{border-bottom:1px solid var(--line);padding:14px 0}.pq .qq{font-size:17px;margin-bottom:8px}
+.pq .mark{font-weight:700;margin-top:8px}.pq.y .mark{color:var(--green)}.pq.n .mark{color:var(--red)}
+.pq details{margin-top:6px}.pq details ol{margin:4px 0 0;padding-left:1.3em}
+@media print{.top,.noprint,.back{display:none!important}body{background:#fff}main{padding:0;max-width:none}.sheet{border:0;padding:0;margin:0}.sheet li{min-height:150px}}
+</style>
+
+<template id="tpl-schema">
+<header class="mh"><h1>Problemlösen in 5 Schritten</h1><p>Dieses Schema funktioniert für Textaufgaben, Geometrie, Gleichungen und Knobelaufgaben. Häng es dir neben den Arbeitsplatz.</p></header>
+<ol class="steps">
+<li><h3>Verstehen</h3><p class="lead">Was ist gegeben? Was ist gesucht?</p><ul><li>Lies die Aufgabe zweimal. Markiere beim zweiten Mal alle Zahlen und die eigentliche Frage.</li><li>Schreib «Gegeben» und «Gesucht» auf, mit Einheiten.</li><li>Mach eine Skizze, eine Tabelle oder ein Beispiel mit kleinen Zahlen.</li><li>Kannst du in einem Satz sagen, worum es geht? Erst dann weiter.</li></ul></li>
+<li><h3>Planen</h3><p class="lead">Welches Werkzeug passt?</p><ul><li>Welches Thema ist das: Prozent, Gleichung, Pythagoras, Volumen …? Schau im Überblick nach.</li><li>Kennst du eine ähnliche Aufgabe? Wie hast du sie gelöst?</li><li>Strategien: eine Variable einführen und eine Gleichung aufstellen · rückwärts rechnen · systematisch probieren (Tabelle) · mit einfachen Zahlen testen · in Teilaufgaben zerlegen.</li></ul></li>
+<li><h3>Durchführen</h3><p class="lead">Sauber, Schritt für Schritt</p><ul><li>Ein Schritt pro Zeile, Gleichheitszeichen untereinander.</li><li>Zwischenresultate mit Einheit notieren.</li><li>Erst ganz am Schluss runden.</li></ul></li>
+<li><h3>Prüfen</h3><p class="lead">Kann das stimmen?</p><ul><li>Überschlag: Stimmt die Grössenordnung?</li><li>Probe: Setz deine Lösung in die Aufgabe oder Gleichung ein.</li><li>Kontrolliere Einheit und Vorzeichen.</li><li>Schreib einen Antwortsatz, der genau die gestellte Frage beantwortet.</li></ul></li>
+<li><h3>Zurückschauen</h3><p class="lead">Was nehme ich mit?</p><ul><li>Was war der entscheidende Schritt?</li><li>Fehler ins Fehlerheft schreiben (Aufgabe ohne Lösung) und nach einer Woche nochmals lösen.</li></ul></li>
+</ol>
+<section class="stuck"><h2>Wenn du feststeckst</h2><ul><li>Zeichne die Skizze neu und grösser.</li><li>Ersetze schwierige Zahlen durch einfache und probiere.</li><li>Löse zuerst nur einen Teil der Aufgabe.</li><li>Lies im Überblick die Regeln zum Thema.</li><li>5 Minuten Pause, dann die Aufgabe neu lesen.</li><li>Frag gezielt: «Ich verstehe alles bis …, aber nicht, warum …»</li></ul></section>
+<section class="worked"><h2>Beispiel mit dem Schema</h2><p>Ein Rechteck ist 3 cm länger als breit. Sein Umfang beträgt 34 cm. Wie gross ist seine Fläche?</p><dl>
+<dt>1 Verstehen</dt><dd>Gegeben: Länge = Breite + 3 cm, Umfang = 34 cm. Gesucht: Fläche in cm². Skizze: Rechteck mit Seiten b und b + 3.</dd>
+<dt>2 Planen</dt><dd>Variable einführen: Breite = b. Umfang = 2 · (Länge + Breite) → Gleichung aufstellen.</dd>
+<dt>3 Durchführen</dt><dd>2 · (b + b + 3) = 34 → 4b + 6 = 34 → 4b = 28 → b = 7. Länge = 10 cm. Fläche = 7 · 10 = 70 cm².</dd>
+<dt>4 Prüfen</dt><dd>Umfang: 2 · (7 + 10) = 34 ✓. Antwort: Die Fläche beträgt 70 cm².</dd>
+<dt>5 Zurückschauen</dt><dd>Schlüssel war, die Breite b zu nennen und die Länge mit b auszudrücken.</dd></dl></section>
+</template>
+
+<script id="logic">
+var M=(function(){
+let rnd=Math.random;
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const nz=(a,b)=>{let v;do v=ri(a,b);while(v===0);return v};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const lcm=(a,b)=>Math.abs(a*b)/gcd(a,b);
+const r10=x=>Number((+x).toPrecision(12));
+const MI='−';
+function grp(i){return i.length>4?i.replace(/\B(?=(\d{3})+(?!\d))/g,'’'):i}
+function fmt(n){n=r10(n);if(Object.is(n,-0))n=0;let s=String(Math.abs(n));if(s.includes('e'))s=Math.abs(n).toFixed(14).replace(/0+$/,'').replace(/\.$/,'');const [i,d]=s.split('.');return (n<0?MI:'')+grp(i)+(d?'.'+d:'')}
+function money(x){const s=(Math.round(x*100)/100).toFixed(2);const [i,d]=s.split('.');return d==='00'?grp(i):grp(i)+'.'+d}
+const P=n=>n<0?'('+fmt(n)+')':fmt(n);
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+function red(n,m){if(m<0){n=-n;m=-m}const g=gcd(n,m);return [n/g,m/g]}
+function fr(n,m){[n,m]=red(n,m);if(n===0)return '0';if(m===1)return fmt(n);const a=Math.abs(n),w=Math.floor(a/m),r=a%m;return (n<0?MI:'')+(w?w+' ':'')+F(r,m)}
+function frT(n,m){[n,m]=red(n,m);if(m===1)return fmt(n);const a=Math.abs(n),w=Math.floor(a/m),r=a%m;return (n<0?MI:'')+(w?w+' ':'')+r+'/'+m}
+function poly(t){let s='';for(const [c,v] of t){if(!c)continue;const a=Math.abs(c),b=(v&&a===1)?v:fmt(a)+v;if(!s)s=(c<0?MI:'')+b;else s+=(c<0?' '+MI+' ':' + ')+b}return s||'0'}
+const sq=b=>`${b}<sup>2</sup>`;
+const R1=x=>Math.round(x*10)/10;
+const tolR=a=>Math.max(0.06,Math.abs(a)*0.0006);
+
+/* ---------- Parser für Eingaben ---------- */
+function parse(src){
+ let s=String(src).toLowerCase().replace(/[’'\s]/g,'').replace(/[−–—]/g,'-').replace(/[·×*]/g,'*').replace(/:/g,'/').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3');
+ s=s.replace(/^(y|f\(x\))=/,'');
+ if(!s)throw 0;
+ const tk=[];let i=0;
+ while(i<s.length){const ch=s[i];
+  if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j);if(!/^(\d+\.?\d*|\.\d+)$/.test(t))throw 0;tk.push({t:'n',v:parseFloat(t)});i=j}
+  else if(ch==='x'||ch==='y'){tk.push({t:'v',v:ch});i++}
+  else if('+-*/^()'.includes(ch)){tk.push({t:ch});i++}
+  else throw 0}
+ let p=0;const pk=()=>tk[p],eat=t=>{if(tk[p]&&tk[p].t===t){p++;return true}return false};
+ function expr(){let f=term();for(;;){if(eat('+')){const a=f,b=term();f=e=>a(e)+b(e)}else if(eat('-')){const a=f,b=term();f=e=>a(e)-b(e)}else return f}}
+ function term(){let f=unary();for(;;){if(eat('*')){const a=f,b=unary();f=e=>a(e)*b(e)}else if(eat('/')){const a=f,b=unary();f=e=>a(e)/b(e)}else if(pk()&&(pk().t==='n'||pk().t==='v'||pk().t==='(')){const a=f,b=power();f=e=>a(e)*b(e)}else return f}}
+ function unary(){if(eat('-')){const a=unary();return e=>-a(e)}if(eat('+'))return unary();return power()}
+ function power(){const b=atom();if(eat('^')){const x=unary();return e=>Math.pow(b(e),x(e))}return b}
+ function atom(){const t=tk[p++];if(!t)throw 0;if(t.t==='n')return()=>t.v;if(t.t==='v')return e=>e[t.v];if(t.t==='('){const f=expr();if(!eat(')'))throw 0;return f}throw 0}
+ const f=expr();if(p!==tk.length)throw 0;return f}
+const MIX=/^([-−–]?)\s*(\d+)\s+(\d+)\s*\/\s*(\d+)$/;
+function val(s){const mx=String(s).trim().match(MIX);if(mx){const v=(+mx[2]+(+mx[3])/(+mx[4]))*(mx[1]?-1:1);if(!isFinite(v))throw 0;return v}const v=parse(s)({x:NaN,y:NaN});if(!isFinite(v))throw 0;return v}
+const near=(v,a,tol)=>Math.abs(v-a)<=(tol!=null?tol:1e-9*Math.max(1,Math.abs(a)));
+const norm=s=>String(s).replace(/\s/g,'').replace(/[−–—]/g,'-');
+function check(t,inp){
+ try{
+  if(t.type==='num'){const v=val(inp[0]);if(!near(v,t.ans,t.tol))return {ok:false};
+   if(t.reduce){const mx=String(inp[0]).trim().match(MIX);
+    if(mx){if(+mx[3]>=+mx[4])return {ok:false,form:true,msg:'Der Wert stimmt. Bei einer gemischten Zahl muss der Bruchteil kleiner als 1 sein.'};if(gcd(+mx[3],+mx[4])>1)return {ok:false,form:true,msg:'Der Wert stimmt. Kürze den Bruchteil noch vollständig.'};return {ok:true}}
+    const mm=norm(inp[0]).match(/^-?(\d+)\/(\d+)$/);
+    if(mm){const z=+mm[1],nn=+mm[2];if(nn===1||z%nn===0)return {ok:false,form:true,msg:'Der Wert stimmt. Schreib das Resultat als ganze Zahl.'};if(gcd(z,nn)>1)return {ok:false,form:true,msg:'Der Wert stimmt. Kürze den Bruch noch vollständig.'};if(nn===1)return {ok:false,form:true,msg:'Der Wert stimmt. Schreib das Resultat als ganze Zahl.'};if(z>nn)return {ok:false,form:true,msg:'Der Wert stimmt. Schreib den unechten Bruch noch als gemischte Zahl (z. B. 2 1/7).'}}
+    else if(/\./.test(norm(inp[0]))&&!Number.isInteger(t.ans))return {ok:false,form:true,msg:'Der Wert stimmt. Gib das Resultat als Bruch an, nicht als Dezimalzahl.'}}
+   return {ok:true}}
+  if(t.type==='pair')return {ok:near(val(inp[0]),t.ans[0])&&near(val(inp[1]),t.ans[1])};
+  if(t.type==='set'){const a=val(inp[0]),b=val(inp[1]),[p,q]=t.ans;return {ok:(near(a,p)&&near(b,q))||(near(a,q)&&near(b,p))}}
+  if(t.type==='expr'){const f=parse(inp[0]),g=parse(t.ansStr);const X=[-2.7,-1.3,0.4,1.9,3.1,5.3],Y=[1.7,-2.2,0.6,2.9,-0.8,4.1];
+   for(let k=0;k<6;k++){const a=f({x:X[k],y:Y[k]}),b=g({x:X[k],y:Y[k]});if(!isFinite(a)||Math.abs(a-b)>1e-6*Math.max(1,Math.abs(b)))return {ok:false}}
+   const s=norm(inp[0]).toLowerCase().replace(/^(y|f\(x\))=/,'');
+   if(t.noParen&&/[()]/.test(s))return {ok:false,form:true,msg:'Der Wert stimmt. Löse die Klammern noch auf.'};
+   if(t.needParen&&!/\)\^|\)\(|\)\*|\)·|[\dx]\(|\)[\dx]/.test(s))return {ok:false,form:true,msg:'Der Wert stimmt. Schreib es aber als Produkt mit Klammern.'};
+   if(t.maxX!=null&&(s.match(/x/g)||[]).length>t.maxX)return {ok:false,form:true,msg:'Der Wert stimmt. Fasse noch weiter zusammen.'};
+   return {ok:true}}
+ }catch(e){return {ok:false,parse:true,msg:'Diese Eingabe kann ich nicht lesen. Beispiele: 3/4 · −2.5 · 3x^2 − 2x + 1'}}
+ return {ok:false}}
+
+/* ---------- Stationen ---------- */
+const stages=[
+{id:'A',name:'Fundament (Primar bis 1. Bez)',why:'Brüche, Prozente, Dreisatz und Einheiten stecken in fast jeder späteren Aufgabe. Lücken hier sind die häufigste Ursache für Fehler in höheren Themen.',mods:[
+{id:'a1',title:'Brüche',can:'Ich kann mit Brüchen rechnen und Resultate vollständig kürzen.',
+rules:['Erweitern und Kürzen: Zähler und Nenner mit derselben Zahl multiplizieren bzw. dividieren. Der Wert bleibt gleich.','Addieren und Subtrahieren: zuerst einen gemeinsamen Nenner suchen, dann nur die Zähler rechnen.','Multiplizieren: Zähler · Zähler und Nenner · Nenner.','Dividieren: mit dem Kehrwert multiplizieren. '+F(2,3)+' : '+F(4,5)+' = '+F(2,3)+' · '+F(5,4)+'.','Endform: vollständig gekürzt, unechte Brüche als gemischte Zahl: '+F(15,7)+' = 2 '+F(1,7)+'. Eingabe: 2 1/7 (mit Leerschlag).'],
+ex:{q:'Berechne '+F(2,3)+' + '+F(1,4)+'.',steps:['Gemeinsamer Nenner von 3 und 4: 12','Erweitern: '+F(8,12)+' + '+F(3,12),'Zähler addieren: '+F(11,12)+' (lässt sich nicht kürzen)']},
+gen(){const op=pick(['+',MI,'·',':']);let a=ri(1,9),b=ri(2,10),c=ri(1,9),d=ri(2,10);
+ if(op===MI&&a*d<c*b){[a,c]=[c,a];[b,d]=[d,b]}
+ let n,m,sol;
+ if(op==='+'||op===MI){const L=lcm(b,d),x=a*L/b,y=c*L/d;n=op==='+'?x+y:x-y;m=L;sol=[`Gemeinsamer Nenner (kgV von ${b} und ${d}): ${L}`,`${F(a,b)} = ${F(x,L)} und ${F(c,d)} = ${F(y,L)}`,`${F(x,L)} ${op} ${F(y,L)} = ${F(n,L)}`]}
+ else if(op==='·'){n=a*c;m=b*d;sol=[`Zähler mal Zähler, Nenner mal Nenner: ${F(a+' · '+c,b+' · '+d)} = ${F(n,m)}`]}
+ else{n=a*d;m=b*c;sol=[`Mit dem Kehrwert multiplizieren: ${F(a,b)} · ${F(d,c)} = ${F(n,m)}`]}
+ {const [p,q]=red(n,m);sol.push(q!==1&&Math.abs(p)>q?`Kürzen und als gemischte Zahl schreiben: ${fr(n,m)}`:`Vollständig gekürzt: ${fr(n,m)}`)}
+ const hint=op==='·'?'Zähler · Zähler, Nenner · Nenner. Vorher kürzen spart Arbeit.':op===':'?'Dividieren heisst: mit dem Kehrwert des zweiten Bruchs multiplizieren.':'Erweitere zuerst beide Brüche auf denselben Nenner. Dann rechnest du nur mit den Zählern. Am Schluss kürzen und unechte Brüche als gemischte Zahl schreiben.';
+ return {q:`Berechne. Gib das Resultat in der Endform an (gekürzt, unechte Brüche als gemischte Zahl): ${F(a,b)} ${op} ${F(c,d)}`,type:'num',ans:n/m,reduce:true,ansTxt:frT(n,m),pre:'Resultat',hint,sol}}},
+{id:'a2',title:'Prozente',can:'Ich kann Prozentwert, Grundwert und Prozentsatz berechnen.',
+rules:['p % heisst «p von Hundert»: p % = '+F('p',100)+'.','Grundwert G = das Ganze = 100 %. Prozentwert W = der Anteil. Prozentsatz p = der Anteil in %.','W = G · '+F('p',100)+' · G = W · '+F(100,'p')+' · p = '+F('W','G')+' · 100','Sicherer Weg: zuerst 1 % ausrechnen, dann das Gesuchte.'],
+ex:{q:'Wie viel sind 15 % von 80 Fr.?',steps:['1 % = 80 Fr. : 100 = 0.80 Fr.','15 % = 15 · 0.80 Fr. = 12 Fr.']},
+gen(){const G=ri(2,30)*20,p=pick([5,10,15,20,25,30,40,60,75]),W=G*p/100,v=ri(0,2);
+ const hint='Das Ganze ist 100 %. Rechne zuerst 1 % aus, dann das, was gesucht ist.';
+ if(v===0)return {q:`Eine Jacke kostet ${G} Fr. Im Ausverkauf gibt es ${p} % Rabatt. Wie viele Franken beträgt der Rabatt?`,type:'num',ans:W,unit:'Fr.',hint,sol:[`1 % von ${G} Fr. = ${fmt(G/100)} Fr.`,`${p} % = ${p} · ${fmt(G/100)} Fr. = ${fmt(W)} Fr.`]};
+ if(v===1)return {q:`${p} % der Lernenden einer Schule sind in einem Sportverein. Das sind ${W} Lernende. Wie viele Lernende hat die Schule?`,type:'num',ans:G,unit:'Lernende',hint,sol:[`${p} % ≙ ${W}`,`100 % ≙ ${W} : ${p} · 100 = ${G}`]};
+ return {q:`Von ${G} Losen gewinnen ${W}. Wie viel Prozent der Lose gewinnen?`,type:'num',ans:p,unit:'%',hint,sol:[`Anteil: ${W} : ${G} = ${fmt(W/G)}`,`${fmt(W/G)} · 100 = ${p} %`]}}},
+{id:'a3',title:'Proportionalität und Dreisatz',can:'Ich erkenne proportionale und umgekehrt proportionale Zuordnungen und rechne mit dem Dreisatz.',
+rules:['Proportional: doppelt so viel → doppelt so viel. Der Quotient bleibt gleich (z. B. Preis pro Stück).','Umgekehrt proportional: doppelt so viel → halb so viel. Das Produkt bleibt gleich.','Dreisatz: immer über die Einheit rechnen (1 Stück, 1 Person, 1 Stunde).','Im Koordinatensystem ist eine proportionale Zuordnung eine Gerade durch den Nullpunkt.'],
+ex:{q:'4 Brötchen kosten 3.20 Fr. Was kosten 7 Brötchen?',steps:['1 Brötchen: 3.20 Fr. : 4 = 0.80 Fr.','7 Brötchen: 7 · 0.80 Fr. = 5.60 Fr.']},
+gen(){const hint='Frag dich: Mehr von A heisst mehr von B (proportional) oder weniger von B (umgekehrt proportional)? Rechne über 1.';
+ if(rnd()<.5){const u=pick([0.4,0.5,0.8,1.2,1.5,2.5,3.2,4.5]),n1=ri(2,9);let n2;do n2=ri(2,15);while(n2===n1);const c1=r10(n1*u),A=r10(n2*u);
+  return {q:`${n1} Hefte kosten ${money(c1)} Fr. Wie viel kosten ${n2} gleiche Hefte?`,type:'num',ans:A,tol:.005,unit:'Fr.',ansTxt:money(A)+' Fr.',hint,sol:[`1 Heft: ${money(c1)} Fr. : ${n1} = ${money(u)} Fr.`,`${n2} Hefte: ${n2} · ${money(u)} Fr. = ${money(A)} Fr.`]}}
+ const T=pick([12,24,36,48,60,72]),ds=[2,3,4,6,8,12].filter(d=>T%d===0&&T/d>=2),w1=pick(ds);let w2;do w2=pick(ds);while(w2===w1);
+ return {q:`${w1} Personen brauchen ${T/w1} Stunden, um eine Turnhalle aufzuräumen. Wie lange brauchen ${w2} Personen bei gleichem Tempo?`,type:'num',ans:T/w2,unit:'h',hint,sol:['Umgekehrt proportional: Personen · Stunden bleibt gleich.',`${w1} · ${T/w1} h = ${T} Stunden für 1 Person`,`${T} h : ${w2} = ${fmt(T/w2)} h`]}}},
+{id:'a4',title:'Grössen und Einheiten',can:'Ich kann Längen, Flächen und Volumen sicher umrechnen.',
+rules:['Länge: mm → cm → dm → m jeweils Faktor 10, 1 km = 1000 m.','Fläche: Faktor 100 pro Stufe: mm² → cm² → dm² → m² → a → ha → km².','Volumen: Faktor 1000 pro Stufe: cm³ → dm³ → m³. 1 dm³ = 1 l und 1 cm³ = 1 ml.','Von einer grossen in eine kleine Einheit: die Zahl wird grösser.'],
+ex:{q:'3.5 m² = ? cm²',steps:['m² → dm² → cm²: zwei Stufen zu je 100','3.5 · 100 · 100 = 35’000 cm²']},
+gen(){const U={L:[['mm',-3],['cm',-2],['dm',-1],['m',0],['km',3]],A:[['mm²',-6],['cm²',-4],['dm²',-2],['m²',0],['a',2],['ha',4],['km²',6]],V:[['cm³',-6],['dm³',-3],['m³',0],['ml',-6],['l',-3],['hl',-1]]};
+ const cat=pick(['L','A','V']);let u1,u2,v,f,A;do{do{u1=pick(U[cat]);u2=pick(U[cat])}while(u1[1]===u2[1]||Math.abs(u1[1]-u2[1])>6);v=pick([ri(1,99),ri(1,99)/10,ri(100,999)]);f=r10(Math.pow(10,u1[1]-u2[1]));A=r10(v*f)}while(A<0.001||A>1e7);
+ return {q:`Rechne um: ${fmt(v)} ${u1[0]} = ? ${u2[0]}`,type:'num',ans:A,unit:u2[0],hint:'Länge: Faktor 10, Fläche: 100, Volumen: 1000 pro Stufe. 1 dm³ = 1 l, 1 cm³ = 1 ml. Grosse → kleine Einheit: Zahl wird grösser.',sol:[`1 ${u1[0]} = ${fmt(f)} ${u2[0]}`,`${fmt(v)} · ${fmt(f)} = ${fmt(A)} ${u2[0]}`]}}}
+]},
+{id:'B',name:'Algebra-Grundlagen (1. Bez)',why:'Negative Zahlen, Terme und Gleichungen sind die Sprache der Algebra. Ab der 2. Bez baut fast alles darauf auf.',mods:[
+{id:'b1',title:'Rechnen mit negativen Zahlen',can:'Ich rechne sicher mit negativen Zahlen und halte die Rechenreihenfolge ein.',
+rules:['Reihenfolge: Klammern → Potenzen → Punkt (· :) → Strich (+ −).','Gleiche Vorzeichen ergeben beim Multiplizieren und Dividieren +, verschiedene ergeben −.','Eine negative Zahl subtrahieren heisst ihre Gegenzahl addieren: 5 − (−3) = 5 + 3 = 8.'],
+ex:{q:'Berechne 7 + (−3) · 4.',steps:['Punkt vor Strich: (−3) · 4 = −12','7 + (−12) = 7 − 12 = −5']},
+gen(){const v=ri(0,3),a=nz(-12,12),b=nz(-12,12),c=nz(-9,9),d=nz(-9,9);let q,ans,sol;
+ if(v===0){ans=a+b*c;q=`${fmt(a)} + ${P(b)} · ${P(c)}`;sol=[`Punkt vor Strich: ${P(b)} · ${P(c)} = ${fmt(b*c)}`,`${fmt(a)} + ${P(b*c)} = ${fmt(ans)}`]}
+ else if(v===1){ans=(a-b)*c;q=`(${fmt(a)} ${MI} ${P(b)}) · ${P(c)}`;sol=[`Klammer zuerst: ${fmt(a)} ${MI} ${P(b)} = ${fmt(a-b)}`,`${P(a-b)} · ${P(c)} = ${fmt(ans)}`]}
+ else if(v===2){ans=a*b-c*d;q=`${P(a)} · ${P(b)} ${MI} ${P(c)} · ${P(d)}`;sol=[`Zuerst die Produkte: ${fmt(a*b)} und ${fmt(c*d)}`,`${fmt(a*b)} ${MI} ${P(c*d)} = ${fmt(ans)}`]}
+ else{const k=nz(-9,9),p=b*k;ans=k+c;q=`${fmt(p)} : ${P(b)} + ${P(c)}`;sol=[`Punkt vor Strich: ${fmt(p)} : ${P(b)} = ${fmt(k)}`,`${fmt(k)} + ${P(c)} = ${fmt(ans)}`]}
+ return {q:`Berechne: ${q}`,type:'num',ans,hint:'Klammern zuerst, dann Punkt vor Strich. Minus mal Minus ergibt Plus.',sol}}},
+{id:'b2',title:'Terme vereinfachen',can:'Ich fasse gleichartige Terme zusammen und löse einfache Klammern auf.',
+rules:['Nur gleichartige Terme zusammenfassen: 3x + 2x = 5x, aber 3x + 2 bleibt so.','Distributivgesetz: a · (b + c) = a · b + a · c.','Minus vor der Klammer: alle Vorzeichen in der Klammer wechseln: −(x − 4) = −x + 4.','x · x = x², 2x · 3x = 6x².'],
+ex:{q:'Vereinfache 3(2x − 1) − 4x.',steps:['Klammer auflösen: 6x − 3 − 4x','Zusammenfassen: 2x − 3']},
+gen(){const v=ri(0,2);let q,res,maxX=1,sol;
+ if(v===0){let a,c;do{a=nz(-9,9);c=nz(-9,9)}while(a+c===0);const b=nz(-15,15),d=nz(-15,15);q=poly([[a,'x'],[b,''],[c,'x'],[d,'']]);res=[[a+c,'x'],[b+d,'']];sol=[`x-Terme: ${poly([[a,'x'],[c,'x']])} = ${poly([[a+c,'x']])}`,`Zahlen: ${poly([[b,''],[d,'']])} = ${fmt(b+d)}`]}
+ else if(v===1){let k,a,m;do{k=pick([-5,-4,-3,-2,2,3,4,5]);a=nz(-6,6);m=nz(-9,9)}while(k*a+m===0);const b=nz(-9,9);q=`${fmt(k)}(${poly([[a,'x'],[b,'']])}) ${m<0?MI:'+'} ${poly([[Math.abs(m),'x']])}`;res=[[k*a+m,'x'],[k*b,'']];sol=[`Klammer auflösen: ${poly([[k*a,'x'],[k*b,''],[m,'x']])}`,`Zusammenfassen: ${poly(res)}`]}
+ else{let a,b,c,d;do{a=nz(-6,6);b=nz(-9,9);c=nz(-6,6);d=nz(-9,9)}while(a+c===0||b+d===0);q=poly([[a,'x²'],[b,'x'],[c,'x²'],[d,'x']]);res=[[a+c,'x²'],[b+d,'x']];maxX=2;sol=[`x²-Terme: ${poly([[a,'x²'],[c,'x²']])} = ${poly([[a+c,'x²']])}`,`x-Terme: ${poly([[b,'x'],[d,'x']])} = ${poly([[b+d,'x']])}`]}
+ const ansStr=poly(res);sol.push(`Resultat: ${ansStr}`);
+ return {q:`Vereinfache so weit wie möglich: ${q}`,type:'expr',ansStr,noParen:true,maxX,pre:'Term',hint:'Zuerst Klammern auflösen (jedes Glied mit dem Faktor multiplizieren). Dann x² mit x², x mit x und Zahlen mit Zahlen zusammenfassen.',sol}}},
+{id:'b3',title:'Lineare Gleichungen',can:'Ich löse Gleichungen mit x auf beiden Seiten und mache die Probe.',
+rules:['Eine Gleichung ist wie eine Waage: Was du links machst, machst du auch rechts.','Reihenfolge: Klammern auflösen → alle x-Terme auf eine Seite → Zahlen auf die andere → durch die Zahl vor x teilen.','Probe: Lösung links und rechts einsetzen. Beide Seiten müssen gleich gross sein.'],
+ex:{q:'Löse 5x − 4 = 2x + 11.',steps:['− 2x: 3x − 4 = 11','+ 4: 3x = 15',': 3: x = 5','Probe: 5 · 5 − 4 = 21 und 2 · 5 + 11 = 21 ✓']},
+gen(){const s=ri(-9,9),a=nz(-9,9);let c;do c=ri(-9,9);while(c===a);const b=ri(-20,20),d=(a-c)*s+b,k=a-c;
+ const sol=[];if(c)sol.push(`${c>0?MI:'+'} ${poly([[Math.abs(c),'x']])} auf beiden Seiten: ${poly([[k,'x'],[b,'']])} = ${fmt(d)}`);
+ if(b)sol.push(`${b>0?MI:'+'} ${Math.abs(b)} auf beiden Seiten: ${poly([[k,'x']])} = ${fmt(d-b)}`);
+ if(k!==1)sol.push(`Durch ${P(k)} teilen: x = ${fmt(s)}`);else sol.push(`x = ${fmt(s)}`);
+ sol.push(`Probe: links ${fmt(a*s+b)}, rechts ${fmt(c*s+d)} ✓`);
+ return {q:`Löse die Gleichung: ${poly([[a,'x'],[b,'']])} = ${poly([[c,'x'],[d,'']])}`,type:'num',ans:s,pre:'x =',hint:'Bring alle x auf eine Seite und alle Zahlen auf die andere. Am Schluss durch die Zahl vor x teilen.',sol}}},
+{id:'b4',title:'Winkel, Flächen und Kreis',can:'Ich berechne Winkel im Dreieck sowie Flächen von Dreieck, Trapez und Kreis.',
+rules:['Winkelsumme: im Dreieck 180°, im Viereck 360°.','Dreieck: A = g · h : 2 · Parallelogramm: A = g · h · Trapez: A = (a + c) : 2 · h.','Kreis: u = 2 · π · r = π · d und A = π · r².','Die Höhe steht immer senkrecht auf der Grundseite.'],
+ex:{q:'Ein Kreis hat den Radius 5 cm. Wie gross ist seine Fläche?',steps:['A = π · r² = π · 5² = π · 25','A ≈ 78.5 cm²']},
+gen(){const v=ri(0,4);
+ if(v===0){const a=ri(25,95),b=ri(20,150-a);return {q:`In einem Dreieck ist α = ${a}° und β = ${b}°. Wie gross ist γ?`,type:'num',ans:180-a-b,unit:'°',hint:'Die drei Winkel im Dreieck ergeben zusammen 180°.',sol:[`γ = 180° ${MI} ${a}° ${MI} ${b}° = ${180-a-b}°`]}}
+ if(v===1){const g=ri(3,15),h=ri(2,12);return {q:`Ein Dreieck hat die Grundseite g = ${g} cm und die Höhe h = ${h} cm. Berechne die Fläche.`,type:'num',ans:g*h/2,unit:'cm²',hint:'Dreieck = halbes Rechteck: A = g · h : 2.',sol:[`A = ${g} · ${h} : 2 = ${fmt(g*h/2)} cm²`]}}
+ if(v===2){const a=ri(6,15),c=ri(2,a-1),h=ri(2,10);return {q:`Ein Trapez hat die parallelen Seiten a = ${a} cm und c = ${c} cm und die Höhe h = ${h} cm. Berechne die Fläche.`,type:'num',ans:(a+c)/2*h,unit:'cm²',hint:'Mittellinie mal Höhe: A = (a + c) : 2 · h.',sol:[`Mittellinie: (${a} + ${c}) : 2 = ${fmt((a+c)/2)} cm`,`A = ${fmt((a+c)/2)} · ${h} = ${fmt((a+c)/2*h)} cm²`]}}
+ const r=ri(2,12);if(v===3){const A=Math.PI*r*r;return {q:`Ein Kreis hat den Radius r = ${r} cm. Berechne die Fläche (auf 1 Dezimale gerundet).`,type:'num',ans:A,tol:tolR(A),unit:'cm²',ansTxt:fmt(R1(A))+' cm²',hint:'A = π · r². Zuerst r quadrieren, dann mal π.',sol:[`A = π · ${sq(r)} = π · ${r*r}`,`A ≈ ${fmt(R1(A))} cm²`]}}
+ const u=2*Math.PI*r;return {q:`Ein Kreis hat den Radius r = ${r} cm. Berechne den Umfang (auf 1 Dezimale gerundet).`,type:'num',ans:u,tol:tolR(u),unit:'cm',ansTxt:fmt(R1(u))+' cm',hint:'u = 2 · π · r.',sol:[`u = 2 · π · ${r}`,`u ≈ ${fmt(R1(u))} cm`]}}}
+]},
+{id:'C',name:'Algebra und Funktionen (2. Bez)',why:'Binome, Funktionen, Potenzen und Prozentfaktoren bauen direkt auf Stufe B auf und sind das Werkzeug für die 3. Bez.',mods:[
+{id:'c1',title:'Klammern und binomische Formeln',can:'Ich multipliziere Klammern aus und faktorisiere mit den binomischen Formeln.',
+rules:['(a + b)² = a² + 2ab + b²','(a − b)² = a² − 2ab + b²','(a + b)(a − b) = a² − b²','Zwei Klammern: jedes Glied der ersten mit jedem Glied der zweiten multiplizieren.','Faktorisieren ist der Rückweg: x² + 6x + 9 = (x + 3)².'],
+ex:{q:'Multipliziere aus: (x − 4)²',steps:['Formel (a − b)² = a² − 2ab + b² mit a = x und b = 4','x² − 2 · x · 4 + 4² = x² − 8x + 16']},
+gen(){const v=ri(0,4),a=ri(1,9),s=pick([1,-1]),hint='(a + b)² = a² + 2ab + b² · (a − b)² = a² − 2ab + b² · (a + b)(a − b) = a² − b². Sonst: jedes Glied mit jedem multiplizieren.';
+ const bin=`(x ${s>0?'+':MI} ${a})`;
+ if(v===0){const ansStr=poly([[1,'x²'],[2*a*s,'x'],[a*a,'']]);return {q:`Multipliziere aus: ${bin}<sup>2</sup>`,type:'expr',ansStr,noParen:true,maxX:2,pre:'Term',hint,sol:[`${s>0?'1.':'2.'} binomische Formel mit a = x, b = ${a}`,`x² ${s>0?'+':MI} 2 · x · ${a} + ${sq(a)} = ${ansStr}`]}}
+ if(v===1){const ansStr=poly([[1,'x²'],[-a*a,'']]);return {q:`Multipliziere aus: (x + ${a})(x ${MI} ${a})`,type:'expr',ansStr,noParen:true,maxX:2,pre:'Term',hint,sol:['3. binomische Formel: (a + b)(a − b) = a² − b²',`= ${ansStr}`]}}
+ if(v===2){const p=ri(1,4),q=ri(1,4),b=nz(-7,7),d=nz(-7,7);const ansStr=poly([[p*q,'x²'],[p*d+q*b,'x'],[b*d,'']]);return {q:`Multipliziere aus: (${poly([[p,'x'],[b,'']])})(${poly([[q,'x'],[d,'']])})`,type:'expr',ansStr,noParen:true,maxX:2,pre:'Term',hint,sol:[`Jedes Glied mit jedem: ${poly([[p*q,'x²'],[p*d,'x'],[q*b,'x'],[b*d,'']])}`,`Zusammenfassen: ${ansStr}`]}}
+ if(v===3){const ansStr=`(x ${s>0?'+':'-'} ${a})^2`;return {q:`Faktorisiere: ${poly([[1,'x²'],[2*a*s,'x'],[a*a,'']])}`,type:'expr',ansStr,needParen:true,ansTxt:`${bin}²`,pre:'Term',hint:'Ist das letzte Glied eine Quadratzahl und das mittlere das Doppelte des Produkts? Dann ist es ein Binom im Quadrat.',sol:[`${a*a} = ${sq(a)} und ${2*a} = 2 · ${a}`,`→ ${bin}<sup>2</sup>`]}}
+ return {q:`Faktorisiere: ${poly([[1,'x²'],[-a*a,'']])}`,type:'expr',ansStr:`(x+${a})(x-${a})`,needParen:true,ansTxt:`(x + ${a})(x ${MI} ${a})`,pre:'Term',hint:'Differenz von zwei Quadraten: a² − b² = (a + b)(a − b).',sol:[`${a*a} = ${sq(a)}`,`x² ${MI} ${sq(a)} = (x + ${a})(x ${MI} ${a})`]}}},
+{id:'c2',title:'Lineare Funktionen',can:'Ich bestimme Steigung und Funktionsgleichung einer Geraden und lese Graphen.',
+rules:['y = m · x + q: m ist die Steigung, q der y-Achsenabschnitt (dort schneidet die Gerade die y-Achse).','Steigung aus zwei Punkten: m = (y₂ − y₁) : (x₂ − x₁).','m > 0: Gerade steigt · m < 0: Gerade fällt · m = 0: waagrecht.','q findest du, indem du einen Punkt in y = m · x + q einsetzt.'],
+ex:{q:'Gerade durch P(1|3) und Q(3|7)',steps:['m = (7 − 3) : (3 − 1) = 4 : 2 = 2','P einsetzen: 3 = 2 · 1 + q → q = 1','y = 2x + 1']},
+gen(){let m,q,x1,x2,y1,y2;do{m=pick([-3,-2,-1,-0.5,0.5,1,2,3]);q=ri(-5,5);x1=2*ri(-3,1);x2=x1+2*ri(1,3);y1=m*x1+q;y2=m*x2+q}while(Math.abs(y1)>8||Math.abs(y2)>8||x2>8);
+ const ansStr=poly([[m,'x'],[q,'']]),hint='Zuerst die Steigung m = (y₂ − y₁) : (x₂ − x₁). Dann einen Punkt einsetzen, um q zu finden.';
+ if(rnd()<.6){const fig=grid([[x1,y1,'P'],[x2,y2,'Q']]);return {q:`Eine Gerade geht durch P(${fmt(x1)}|${fmt(y1)}) und Q(${fmt(x2)}|${fmt(y2)}). Bestimme die Funktionsgleichung.`,fig,type:'expr',ansStr,maxX:1,pre:'y =',hint,sol:[`m = (${fmt(y2)} ${MI} ${P(y1)}) : (${fmt(x2)} ${MI} ${P(x1)}) = ${fmt(y2-y1)} : ${fmt(x2-x1)} = ${fmt(m)}`,`P einsetzen: ${fmt(y1)} = ${fmt(m)} · ${P(x1)} + q → q = ${fmt(q)}`,`y = ${ansStr}`]}}
+ const x0=2*ri(-3,3),y0=m*x0+q;return {q:`Gegeben ist y = ${ansStr}. Für welches x ist y = ${fmt(y0)}?`,type:'num',ans:x0,pre:'x =',hint:'Setz den y-Wert ein und löse die Gleichung nach x auf.',sol:[`${fmt(y0)} = ${ansStr}`,`${poly([[m,'x']])} = ${fmt(y0-q)}`,`x = ${fmt(y0-q)} : ${P(m)} = ${fmt(x0)}`]}}},
+{id:'c3',title:'Potenzen und Zehnerpotenzen',can:'Ich wende die Potenzgesetze an und nutze die wissenschaftliche Schreibweise.',
+rules:['a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup> · a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup> · (a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup>','a<sup>0</sup> = 1 und a<sup>−n</sup> = '+F(1,'a<sup>n</sup>'),'Wissenschaftliche Schreibweise: 4.2 · 10<sup>5</sup> = 420’000 und 4.2 · 10<sup>−3</sup> = 0.0042.','Die Gesetze gelten nur bei gleicher Basis: 2<sup>3</sup> · 3<sup>2</sup> kann man nicht zusammenfassen.'],
+ex:{q:'Schreibe als eine Potenz: x<sup>4</sup> · x<sup>3</sup>',steps:['Gleiche Basis: Exponenten addieren','x<sup>4+3</sup> = x<sup>7</sup>']},
+gen(){const v=ri(0,3),hint='aᵐ · aⁿ = aᵐ⁺ⁿ · aᵐ : aⁿ = aᵐ⁻ⁿ · (aᵐ)ⁿ = aᵐ·ⁿ · a⁻ⁿ = 1 : aⁿ. Wissenschaftlich: genau eine Ziffer (nicht 0) vor dem Punkt.';
+ if(v===0){const B=pick(['2','3','5','10','a','x']),op=ri(0,2);let m=ri(2,7),n=ri(2,7);if(op===1&&m<=n){m=n+ri(1,4)}
+  const e=op===0?m+n:op===1?m-n:m*n,expr=op===0?`${B}<sup>${m}</sup> · ${B}<sup>${n}</sup>`:op===1?`${B}<sup>${m}</sup> : ${B}<sup>${n}</sup>`:`(${B}<sup>${m}</sup>)<sup>${n}</sup>`;
+  return {q:`Schreibe als eine Potenz: ${expr} = ${B}<sup>?</sup>`,type:'num',ans:e,pre:'Exponent',hint,sol:[op===0?'Gleiche Basis multiplizieren: Exponenten addieren':op===1?'Gleiche Basis dividieren: Exponenten subtrahieren':'Potenz potenzieren: Exponenten multiplizieren',`${B}<sup>${e}</sup>`]}}
+ if(v===1){const mt=ri(11,99)/10,e=pick([-7,-6,-5,-4,-3,-2,3,4,5,6,7,8,9]),z=r10(mt*Math.pow(10,e));return {q:`Schreibe in wissenschaftlicher Schreibweise: ${fmt(z)} = ${fmt(mt)} · 10<sup>?</sup>`,type:'num',ans:e,pre:'Exponent',hint,sol:[`Der Punkt wandert um ${Math.abs(e)} Stellen nach ${e>0?'links':'rechts'}.`,`${fmt(z)} = ${fmt(mt)} · 10<sup>${fmt(e)}</sup>`]}}
+ if(v===2){const a=ri(1,4),b=ri(1,Math.floor(9/a)),p=ri(-6,8),q=ri(-6,8);return {q:`Berechne: (${a} · 10<sup>${fmt(p)}</sup>) · (${b} · 10<sup>${fmt(q)}</sup>) = ${a*b} · 10<sup>?</sup>`,type:'num',ans:p+q,pre:'Exponent',hint,sol:[`Zahlen multiplizieren: ${a} · ${b} = ${a*b}`,`Zehnerpotenzen: Exponenten addieren: ${fmt(p)} + ${P(q)} = ${fmt(p+q)}`]}}
+ const B=pick([2,3,4,5,10]),n=ri(1,3),d=Math.pow(B,n);return {q:`Schreibe als Bruch: ${B}<sup>${MI}${n}</sup>`,type:'num',ans:1/d,reduce:true,ansTxt:'1/'+d,pre:'Bruch',hint,sol:[`${B}<sup>${MI}${n}</sup> = ${F(1,B+'<sup>'+n+'</sup>')} = ${F(1,d)}`]}}},
+{id:'c4',title:'Prozentfaktoren und Zinsen',can:'Ich rechne mit Wachstums- und Abnahmefaktoren, auch rückwärts und über mehrere Jahre.',
+rules:['Zunahme um p %: neuer Wert = alter Wert · (1 + '+F('p',100)+').','Abnahme um p %: neuer Wert = alter Wert · (1 − '+F('p',100)+').','Rückwärts rechnen: durch den Faktor teilen, nicht einfach p % dazuzählen.','Zinseszins: Kapital nach n Jahren = K · (1 + '+F('p',100)+')<sup>n</sup>.','Prozentuale Veränderung = Veränderung : alter Wert · 100.'],
+ex:{q:'Ein Preis von 80 Fr. steigt um 15 %.',steps:['Faktor 1 + 0.15 = 1.15','80 Fr. · 1.15 = 92 Fr.']},
+gen(){const v=ri(0,3);
+ if(v===0){const G=ri(4,40)*25,p=pick([4,5,8,10,12,15,20,25]),f=1+p/100,A=G*f;return {q:`Ein Preis von ${fmt(G)} Fr. steigt um ${p} %. Wie hoch ist der neue Preis?`,type:'num',ans:A,tol:.005,unit:'Fr.',ansTxt:money(A)+' Fr.',hint:'Wachstumsfaktor: 1 + p/100. Den alten Wert damit multiplizieren.',sol:[`Faktor: 1 + ${F(p,100)} = ${fmt(f)}`,`${fmt(G)} Fr. · ${fmt(f)} = ${money(A)} Fr.`]}}
+ if(v===1){const G=ri(4,40)*20,p=pick([10,20,25,40,50]),f=1-p/100,W=G*f;return {q:`Nach ${p} % Rabatt kostet ein Paar Schuhe noch ${money(W)} Fr. Wie viel kostete es vorher?`,type:'num',ans:G,tol:.005,unit:'Fr.',ansTxt:money(G)+' Fr.',hint:`Achtung: nicht einfach ${p} % dazuzählen! Der neue Preis entspricht ${100-p} % des alten.`,sol:[`Neuer Preis = ${100-p} % des alten → Faktor ${fmt(f)}`,`Alter Preis = ${money(W)} Fr. : ${fmt(f)} = ${money(G)} Fr.`]}}
+ if(v===2){const K=ri(2,20)*500,p=pick([0.5,1,1.5,2,2.5]),n=ri(2,5),f=1+p/100,A=K*Math.pow(f,n);return {q:`${fmt(K)} Fr. werden zu ${fmt(p)} % Zins angelegt. Der Zins wird jedes Jahr mitverzinst. Wie viel Geld ist es nach ${n} Jahren? (auf Rappen runden)`,type:'num',ans:A,tol:.011,unit:'Fr.',ansTxt:money(A)+' Fr.',hint:'Jedes Jahr mit dem Faktor (1 + p/100) multiplizieren, also n-mal: K · Faktorⁿ.',sol:[`Faktor pro Jahr: ${fmt(f)}`,`${fmt(K)} · ${fmt(f)}<sup>${n}</sup> = ${money(A)} Fr.`]}}
+ const alt=ri(2,20)*50,pc=pick([10,20,25,30,40,50]),up=rnd()<.5,neu=alt*(up?1+pc/100:1-pc/100);return {q:`Ein Verein hatte ${fmt(alt)} Mitglieder, jetzt sind es ${fmt(neu)}. Um wie viel Prozent hat die Zahl ${up?'zugenommen':'abgenommen'}?`,type:'num',ans:pc,unit:'%',hint:'Veränderung durch den alten Wert teilen, dann mal 100.',sol:[`Veränderung: ${fmt(Math.abs(neu-alt))}`,`${fmt(Math.abs(neu-alt))} : ${fmt(alt)} = ${fmt(pc/100)} = ${pc} %`]}}},
+{id:'c5',title:'Prismen und Zylinder',can:'Ich berechne Volumen und Oberfläche von Prismen und Zylindern.',
+rules:['Prisma und Zylinder: Volumen = Grundfläche · Höhe.','Quader: V = a · b · c und O = 2 · (ab + ac + bc).','Zylinder: V = π · r² · h, Mantelfläche = 2 · π · r · h.','Einheiten: Länge in cm → Fläche in cm² → Volumen in cm³.'],
+ex:{q:'Zylinder mit r = 3 cm und h = 10 cm',steps:['Grundfläche: π · 3² ≈ 28.27 cm²','V ≈ 28.27 · 10 ≈ 282.7 cm³']},
+gen(){const v=ri(0,3);
+ if(v===0){const a=ri(2,12),b=ri(2,12),c=ri(2,12);return {q:`Ein Quader ist ${a} cm lang, ${b} cm breit und ${c} cm hoch. Berechne das Volumen.`,type:'num',ans:a*b*c,unit:'cm³',hint:'V = Länge · Breite · Höhe.',sol:[`V = ${a} · ${b} · ${c} = ${fmt(a*b*c)} cm³`]}}
+ if(v===1){const a=ri(2,12),b=ri(2,12),c=ri(2,12),O=2*(a*b+a*c+b*c);return {q:`Ein Quader ist ${a} cm lang, ${b} cm breit und ${c} cm hoch. Berechne die Oberfläche.`,type:'num',ans:O,unit:'cm²',hint:'Je zwei gleiche Rechtecke: O = 2 · (ab + ac + bc).',sol:[`ab = ${a*b}, ac = ${a*c}, bc = ${b*c}`,`O = 2 · ${a*b+a*c+b*c} = ${fmt(O)} cm²`]}}
+ if(v===2){const r=ri(2,8),h=ri(3,15),V=Math.PI*r*r*h;return {q:`Ein Zylinder hat den Radius ${r} cm und die Höhe ${h} cm. Berechne das Volumen (auf 1 Dezimale gerundet).`,type:'num',ans:V,tol:tolR(V),unit:'cm³',ansTxt:fmt(R1(V))+' cm³',hint:'V = Grundfläche · Höhe = π · r² · h.',sol:[`Grundfläche: π · ${sq(r)} ≈ ${fmt(Math.round(Math.PI*r*r*100)/100)} cm²`,`V = π · ${r*r} · ${h} ≈ ${fmt(R1(V))} cm³`]}}
+ const g=ri(2,10),hg=ri(2,10),H=ri(3,15),V=g*hg/2*H;return {q:`Ein Prisma hat als Grundfläche ein Dreieck mit g = ${g} cm und h = ${hg} cm. Das Prisma ist ${H} cm hoch. Berechne das Volumen.`,type:'num',ans:V,unit:'cm³',hint:'Zuerst die Dreiecksfläche g · h : 2, dann mal die Höhe des Prismas.',sol:[`Grundfläche: ${g} · ${hg} : 2 = ${fmt(g*hg/2)} cm²`,`V = ${fmt(g*hg/2)} · ${H} = ${fmt(V)} cm³`]}}}
+]},
+{id:'D',name:'3. Bez, 1. Semester',why:'Pythagoras, Gleichungssysteme, Ähnlichkeit, quadratische Gleichungen und spitze Körper. Welche dieser Themen im Herbstsemester drankommen und in welcher Reihenfolge, legt deine Lehrperson fest.',mods:[
+{id:'d1',title:'Pythagoras und Wurzeln',can:'Ich berechne fehlende Seiten im rechtwinkligen Dreieck und Raumdiagonalen.',
+rules:['Nur im rechtwinkligen Dreieck: a² + b² = c². c ist die Hypotenuse und liegt dem rechten Winkel gegenüber.','Hypotenuse: c = √(a² + b²) · Kathete: a = √(c² − b²).','Raumdiagonale im Quader: d = √(a² + b² + c²).','Kontrolle: Die Hypotenuse ist immer die längste Seite.'],
+ex:{q:'Katheten 6 cm und 8 cm. Wie lang ist die Hypotenuse?',steps:['c² = 6² + 8² = 36 + 64 = 100','c = √100 = 10 cm']},
+gen(){const v=ri(0,3),T=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15],[20,21,29]]),k=pick([1,1,2,3]),[a,b,c]=T.map(x=>x*k),hint='a² + b² = c², c ist die längste Seite (gegenüber dem rechten Winkel). Für eine Kathete: c² minus die andere Kathete².';
+ if(v===0)return {q:`Ein rechtwinkliges Dreieck hat die Katheten a = ${a} cm und b = ${b} cm. Wie lang ist die Hypotenuse c?`,type:'num',ans:c,unit:'cm',hint,sol:[`c² = ${sq(a)} + ${sq(b)} = ${a*a} + ${b*b} = ${c*c}`,`c = √${c*c} = ${c} cm`]};
+ if(v===1)return {q:`In einem rechtwinkligen Dreieck ist die Hypotenuse c = ${c} cm und eine Kathete b = ${b} cm. Wie lang ist die andere Kathete a?`,type:'num',ans:a,unit:'cm',hint,sol:[`a² = ${sq(c)} ${MI} ${sq(b)} = ${c*c} ${MI} ${b*b} = ${a*a}`,`a = √${a*a} = ${a} cm`]};
+ if(v===2){const p=ri(2,12),q=ri(2,12),h=Math.sqrt(p*p+q*q);return {q:`Ein Rechteck ist ${p} cm lang und ${q} cm breit. Wie lang ist die Diagonale? (auf 1 Dezimale gerundet)`,type:'num',ans:h,tol:.051,unit:'cm',ansTxt:fmt(R1(h))+' cm',hint:'Die Diagonale teilt das Rechteck in zwei rechtwinklige Dreiecke. Sie ist die Hypotenuse.',sol:[`d² = ${sq(p)} + ${sq(q)} = ${p*p+q*q}`,`d = √${p*p+q*q} ≈ ${fmt(R1(h))} cm`]}}
+ const p=ri(2,10),q=ri(2,10),r=ri(2,10),d=Math.sqrt(p*p+q*q+r*r);return {q:`Ein Quader ist ${p} cm lang, ${q} cm breit und ${r} cm hoch. Wie lang ist die Raumdiagonale? (auf 1 Dezimale gerundet)`,type:'num',ans:d,tol:.051,unit:'cm',ansTxt:fmt(R1(d))+' cm',hint:'Raumdiagonale: d = √(a² + b² + c²).',sol:[`d² = ${sq(p)} + ${sq(q)} + ${sq(r)} = ${p*p+q*q+r*r}`,`d = √${p*p+q*q+r*r} ≈ ${fmt(R1(d))} cm`]}}},
+{id:'d2',title:'Lineare Gleichungssysteme',can:'Ich löse Systeme mit zwei Gleichungen und zwei Unbekannten.',
+rules:['Gesucht ist das Zahlenpaar (x|y), das beide Gleichungen gleichzeitig erfüllt.','Einsetzungsverfahren: eine Gleichung nach x oder y auflösen und in die andere einsetzen.','Additionsverfahren: Gleichungen so multiplizieren, dass beim Addieren oder Subtrahieren eine Variable wegfällt.','Grafisch: Die Lösung ist der Schnittpunkt der beiden Geraden.'],
+ex:{q:'(I) x + y = 10 und (II) x − y = 4',steps:['(I) + (II): 2x = 14 → x = 7','In (I): 7 + y = 10 → y = 3','Probe in (II): 7 − 3 = 4 ✓']},
+gen(){const x=ri(-6,6),y=ri(-6,6);let a1,b1,a2,b2;do{a1=nz(-5,5);b1=nz(-5,5);a2=nz(-5,5);b2=nz(-5,5)}while(a1*b2-a2*b1===0);
+ const c1=a1*x+b1*y,c2=a2*x+b2*y,ky=b1*a2-b2*a1,kc=c1*a2-c2*a1;
+ return {q:`Löse das Gleichungssystem:<br>(I) ${poly([[a1,'x'],[b1,'y']])} = ${fmt(c1)}<br>(II) ${poly([[a2,'x'],[b2,'y']])} = ${fmt(c2)}`,type:'pair',ans:[x,y],hint:'Additionsverfahren: (I) und (II) so multiplizieren, dass vor x dieselbe Zahl steht. Dann subtrahieren: x fällt weg.',
+ sol:[`(I) · ${P(a2)}: ${poly([[a1*a2,'x'],[b1*a2,'y']])} = ${fmt(c1*a2)}`,`(II) · ${P(a1)}: ${poly([[a1*a2,'x'],[b2*a1,'y']])} = ${fmt(c2*a1)}`,`Subtrahieren: ${poly([[ky,'y']])} = ${fmt(kc)} → y = ${fmt(y)}`,`In (I) einsetzen: ${poly([[a1,'x']])} + ${P(b1*y)} = ${fmt(c1)} → x = ${fmt(x)}`,`Probe in (II): ${fmt(a2*x+b2*y)} = ${fmt(c2)} ✓`]}}},
+{id:'d3',title:'Ähnlichkeit und Strahlensatz',can:'Ich rechne mit Streckfaktor, Massstab und Strahlensatz.',
+rules:['Ähnliche Figuren haben gleiche Winkel. Alle Längen sind mit demselben Faktor k gestreckt.','Flächen verändern sich mit k², Volumen mit k³.','Strahlensatz: Bei parallelen Geraden gilt ZA\' : ZA = A\'B\' : AB = k.','Massstab 1 : 25’000: 1 cm auf der Karte = 25’000 cm = 250 m in Wirklichkeit.'],
+ex:{q:'Ein Quadrat wird mit k = 3 vergrössert. Was passiert mit der Fläche?',steps:['Längen · 3','Fläche · 3² = · 9']},
+gen(){const v=ri(0,2);
+ if(v===0){const s=pick([10000,25000,50000]),cm=ri(12,98)/10,km=r10(cm*s/100000);return {q:`Auf einer Karte im Massstab 1 : ${fmt(s)} misst eine Strecke ${fmt(cm)} cm. Wie lang ist sie in Wirklichkeit?`,type:'num',ans:km,unit:'km',hint:'Kartenlänge mal Massstabszahl ergibt die wirkliche Länge in cm. Dann umrechnen: 100’000 cm = 1 km.',sol:[`${fmt(cm)} cm · ${fmt(s)} = ${fmt(r10(cm*s))} cm`,`= ${fmt(r10(cm*s/100))} m = ${fmt(km)} km`]}}
+ if(v===1){const a=ri(2,8),k=pick([1.5,2,2.5,3]),b=ri(2,9);return {q:`Zwei Strahlen mit Anfangspunkt Z werden von zwei Parallelen geschnitten (Skizze nicht massstäblich). ZA = ${a} cm, ZA' = ${fmt(a*k)} cm und AB = ${b} cm. Wie lang ist A'B'?`,fig:SK,type:'num',ans:b*k,unit:'cm',hint:'Streckfaktor k = ZA\' : ZA. Die parallele Strecke AB wird mit demselben k gestreckt.',sol:[`k = ${fmt(a*k)} : ${a} = ${fmt(k)}`,`A'B' = ${b} · ${fmt(k)} = ${fmt(b*k)} cm`]}}
+ const A=ri(2,20),k=pick([2,3,1.5,0.5]);return {q:`Eine Figur mit ${A} cm² Fläche wird mit dem Faktor k = ${fmt(k)} ${k<1?'verkleinert':'vergrössert'}. Wie gross ist die neue Fläche?`,type:'num',ans:A*k*k,unit:'cm²',hint:'Längen mal k, Flächen mal k².',sol:[`Flächenfaktor: k² = ${fmt(k*k)}`,`${A} · ${fmt(k*k)} = ${fmt(A*k*k)} cm²`]}}},
+{id:'d4',title:'Quadratische Gleichungen',can:'Ich löse quadratische Gleichungen durch Wurzelziehen, Ausklammern und Faktorisieren.',
+rules:['Zuerst auf die Form ax² + bx + c = 0 bringen.','x² = d mit d > 0: zwei Lösungen x = √d und x = −√d.','Ohne Zahlglied: x ausklammern. x(ax + b) = 0 → x₁ = 0.','Ein Produkt ist 0, wenn ein Faktor 0 ist. Darum hilft Faktorisieren.','Lösungsformel: x = (−b ± √(b² − 4ac)) : (2a).'],
+ex:{q:'Löse x² − 5x + 6 = 0.',steps:['Zwei Zahlen mit Produkt 6 und Summe 5: 2 und 3','(x − 2)(x − 3) = 0','x₁ = 2, x₂ = 3']},
+gen(){const v=ri(0,2),hint='Auf … = 0 bringen. Dann: Wurzel ziehen (±), x ausklammern oder faktorisieren: Zwei Zahlen suchen, deren Produkt das Zahlglied und deren Summe die Gegenzahl der Zahl vor x ist.';
+ if(v===0){const r=ri(2,12);return {q:`Löse: x² = ${r*r}`,type:'set',ans:[r,-r],hint,sol:[`x = ±√${r*r}`,`x₁ = ${r}, x₂ = ${MI}${r}`]}}
+ if(v===1){let r1,r2;do{r1=ri(-9,9);r2=ri(-9,9)}while(r1===r2);const p=-(r1+r2),q=r1*r2,fx=r=>r===0?'x':`(x ${r>0?MI:'+'} ${Math.abs(r)})`;
+  return {q:`Löse: ${poly([[1,'x²'],[p,'x'],[q,'']])} = 0`,type:'set',ans:[r1,r2],hint,sol:[`Gesucht: zwei Zahlen mit Produkt ${fmt(q)} und Summe ${fmt(-p)}: ${fmt(r1)} und ${fmt(r2)}`,`${fx(r1)}${fx(r2)} = 0`,`x₁ = ${fmt(r1)}, x₂ = ${fmt(r2)}`]}}
+ const a=ri(1,5),r=nz(-6,6),b=-a*r;return {q:`Löse: ${poly([[a,'x²'],[b,'x']])} = 0`,type:'set',ans:[0,r],hint,sol:[`x ausklammern: x(${poly([[a,'x'],[b,'']])}) = 0`,`x₁ = 0 oder ${poly([[a,'x'],[b,'']])} = 0 → x₂ = ${fmt(r)}`]}}},
+{id:'d5',title:'Pyramide, Kegel und Kugel',can:'Ich berechne Volumen und Oberfläche von spitzen Körpern und Kugeln.',
+rules:['Spitze Körper: V = Grundfläche · Höhe : 3.','Quadratische Pyramide: V = a² · h : 3 · Kegel: V = π · r² · h : 3.','Kugel: V = '+F(4,3)+' · π · r³ und O = 4 · π · r².','Nicht zu früh runden, erst ganz am Schluss.'],
+ex:{q:'Kegel mit r = 3 cm und h = 4 cm',steps:['Grundfläche: π · 3² = 9π','V = 9π · 4 : 3 = 12π ≈ 37.7 cm³']},
+gen(){const v=ri(0,3);let V,q,sol,hint,u='cm³';
+ if(v===0){const a=ri(3,12),h=ri(3,15);V=a*a*h/3;q=`Eine Pyramide hat eine quadratische Grundfläche mit a = ${a} cm und die Höhe ${h} cm. Berechne das Volumen`;hint='Spitzer Körper: Grundfläche · Höhe : 3.';sol=[`Grundfläche: ${sq(a)} = ${a*a} cm²`,`V = ${a*a} · ${h} : 3 ≈ ${fmt(R1(V))} cm³`]}
+ else if(v===1){const r=ri(2,8),h=ri(3,15);V=Math.PI*r*r*h/3;q=`Ein Kegel hat den Radius ${r} cm und die Höhe ${h} cm. Berechne das Volumen`;hint='Kegel = spitzer Zylinder: π · r² · h : 3.';sol=[`Grundfläche: π · ${sq(r)} = ${r*r}π`,`V = ${r*r}π · ${h} : 3 ≈ ${fmt(R1(V))} cm³`]}
+ else if(v===2){const r=ri(2,10);V=4/3*Math.PI*r*r*r;q=`Eine Kugel hat den Radius ${r} cm. Berechne das Volumen`;hint='V = 4/3 · π · r³. Zuerst r³ ausrechnen.';sol=[`r³ = ${r*r*r}`,`V = ${F(4,3)} · π · ${r*r*r} ≈ ${fmt(R1(V))} cm³`]}
+ else{const r=ri(2,10);V=4*Math.PI*r*r;u='cm²';q=`Eine Kugel hat den Radius ${r} cm. Berechne die Oberfläche`;hint='O = 4 · π · r².';sol=[`O = 4 · π · ${sq(r)} = ${4*r*r}π`,`O ≈ ${fmt(R1(V))} cm²`]}
+ return {q:q+' (auf 1 Dezimale gerundet).',type:'num',ans:V,tol:tolR(V),unit:u,ansTxt:fmt(R1(V))+' '+u,hint,sol}}}
+]}];
+
+function grid(pts){let s='<svg viewBox="-9.5 -9.5 19 19" class="gr" role="img" aria-label="Koordinatensystem mit den Punkten">';for(let i=-9;i<=9;i++){const c=i?'gl':'ax';s+=`<line x1="${i}" y1="-9" x2="${i}" y2="9" class="${c}"/><line x1="-9" y1="${i}" x2="9" y2="${i}" class="${c}"/>`}
+ for(const [x,y,n] of pts)s+=`<circle cx="${x}" cy="${-y}" r=".38" class="pt"/><text x="${x+.55}" y="${-y-.5}" class="pl">${n}</text>`;return s+'</svg>'}
+const SK='<svg viewBox="0 0 320 170" class="sk" role="img" aria-label="Strahlensatz-Figur"><path d="M20 150 L305 30"/><path d="M20 150 L305 150"/><line x1="128" y1="104.7" x2="128" y2="150" class="pa"/><line x1="250" y1="53.4" x2="250" y2="150" class="pa"/><text x="4" y="166">Z</text><text x="116" y="96">A</text><text x="238" y="45">A\'</text><text x="122" y="168">B</text><text x="244" y="168">B\'</text></svg>';
+
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function normCode(c){return String(c).toUpperCase().replace(/[\s_–—−]/g,'').replace(/^([A-D]\d?)-?(\d{4})$/,'$1-$2')}
+function sheet(code){const c=normCode(code),mm=c.match(/^([A-D])(\d?)-(\d{4})$/);if(!mm)return null;const st=stages.find(s=>s.id===mm[1]);if(!st)return null;
+ let mods;if(mm[2]){const m=st.mods.find(x=>x.id===(mm[1]+mm[2]).toLowerCase());if(!m)return null;mods=Array(8).fill(m)}else mods=Array.from({length:8},(_,i)=>st.mods[i%st.mods.length]);
+ rnd=mulberry(hash(c));try{return {code:c,tasks:mods.map(m=>({m,t:m.gen()}))}}finally{rnd=Math.random}}
+return {stages,check,parse,fmt,money,pick,ri,sheet,normCode}})();
+</script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='mathepfad-v1';
+let st={m:{},check:null};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&typeof o==='object')st={m:o.m||{},check:o.check||null}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const ms=id=>st.m[id]||(st.m[id]={ok:0,n:0,s:0,done:false,r:false});
+const all=M.stages.flatMap(s=>s.mods);
+const byId=Object.fromEntries(all.map(m=>[m.id,m]));
+const view=h=>{$('#view').innerHTML=h};
+const navOn=v=>document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+
+function stat(m){const s=st.m[m.id];const gap=st.check&&st.check.res&&st.check.res[m.id]===false;
+ if(s&&s.done&&s.r)return ['re','Auffrischen'];
+ if(s&&s.done)return ['ok','Gemeistert'];
+ if(gap)return ['gap','Lücke'];
+ if(s&&s.n)return ['go','In Arbeit'];
+ return ['','Neu']}
+
+function showMap(){
+ const done=all.filter(m=>st.m[m.id]&&st.m[m.id].done).length,any=all.some(m=>st.m[m.id]&&st.m[m.id].n);
+ let h=`<section class="intro"><h1>Dein Lernpfad</h1><ol class="how"><li>Mach zuerst den <a href="#check">Lücken-Check</a>. Er zeigt dir, wo du anfangen solltest.</li><li>Übe täglich 15 bis 20 Minuten an der ersten Station mit Lücke. Kurz und regelmässig bringt mehr als lange vor der Prüfung.</li><li>Eine Station ist gemeistert, wenn du 5 Aufgaben hintereinander auf Anhieb und ohne Tipp löst.</li><li>Wiederhole gemeisterte Stationen ab und zu gemischt. So bleibt das Wissen hängen.</li></ol>
+ <div class="sum"><div class="bar" role="progressbar" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${all.length}"><i style="width:${done/all.length*100}%"></i></div><strong>${done} von ${all.length} Stationen gemeistert</strong></div>
+ <div class="acts"><a class="btn pr" href="#check">Lücken-Check</a><a class="btn ${any?'':'off'}" href="#mix">Gemischt wiederholen</a></div>
+ <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Nichts wird verschickt.</p></section>`;
+ for(const s of M.stages){h+=`<section class="stage"><h2><b>${s.id}</b> ${s.name}</h2><p class="why">${s.why}</p><ol class="path">`+s.mods.map(m=>{const [c,l]=stat(m),x=st.m[m.id],p=x?(x.done?100:Math.min(x.s,5)*20):0;
+  return `<li class="st ${c}"><span class="dot" aria-hidden="true"></span><a href="#m-${m.id}"><span class="sid">${m.id.toUpperCase()}</span><span class="tx"><strong>${m.title}</strong><small>${m.can}</small><span class="mini"><i style="width:${p}%"></i></span></span><span class="tag">${l}</span></a></li>`}).join('')+`</ol></section>`}
+ h+=`<div class="reset"><button class="btn ghost" id="rs" type="button">Fortschritt zurücksetzen</button></div>`;
+ view(h);
+ const rs=$('#rs');rs.onclick=()=>{if(rs.dataset.c){st={m:{},check:null};save();showMap()}else{rs.dataset.c='1';rs.textContent='Wirklich alles löschen? Nochmals tippen.'}}}
+
+function dotsHtml(m){const s=ms(m.id);return `<div class="dots" title="5 auf Anhieb richtig = gemeistert">${[0,1,2,3,4].map(i=>`<i class="${s.done||i<s.s?'f':''}"></i>`).join('')}<span>${s.done?'Gemeistert ✓ – übe ruhig weiter':'5 in Folge auf Anhieb = gemeistert'}</span></div>`}
+function ansTxt(t){if(t.ansTxt)return t.ansTxt+(t.unit&&!/[a-z²³%.]$/i.test(t.ansTxt)?' '+t.unit:'');if(t.type==='expr')return t.ansStr;if(t.type==='pair')return `x = ${M.fmt(t.ans[0])}, y = ${M.fmt(t.ans[1])}`;if(t.type==='set')return `x₁ = ${M.fmt(t.ans[0])}, x₂ = ${M.fmt(t.ans[1])}`;return M.fmt(t.tol?Math.round(t.ans*100)/100:t.ans)+(t.unit?(t.unit==='°'?'':' ')+t.unit:'')}
+function inputs(t){const L=t.type==='pair'?['x =','y =']:t.type==='set'?['x₁ =','x₂ =']:[t.pre||'Antwort'];
+ return `<div class="ins">${L.map((l,i)=>`<label class="in"><span>${l}</span><input autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="${l}" data-i="${i}">${t.unit&&t.type==='num'?`<em>${t.unit}</em>`:''}</label>`).join('')}</div>`}
+const chips=()=>`<div class="chips">${['x','x²','(',')','/','−','^'].map(c=>`<button type="button" class="chip" data-c="${c}">${c}</button>`).join('')}</div>`;
+
+function renderTask(el,m,t,mode,next,cb){
+ const head=mode==='mod'?dotsHtml(m):`<div class="from">Station ${m.id.toUpperCase()}: ${m.title}</div>`;
+ el.innerHTML=`${head}<div class="qq">${t.q}</div>${t.fig||''}<form class="ans" novalidate>${inputs(t)}${t.type==='expr'?chips():''}<div class="btns"><button class="btn pr" type="submit">Prüfen</button>${mode!=='check'?'<button class="btn ghost" type="button" data-a="tip">Tipp</button><button class="btn ghost" type="button" data-a="sol">Lösung</button>':''}</div></form><div class="fb" aria-live="polite"></div><div class="tipbox"></div><div class="solbox"></div>`;
+ const f=el.querySelector('form'),fb=el.querySelector('.fb'),ins=[...f.querySelectorAll('input')];let tries=0,tip=false,rev=false,solved=false,last=ins[0];
+ ins.forEach(i=>i.addEventListener('focus',()=>{last=i}));
+ const nextBtn=label=>{fb.insertAdjacentHTML('beforeend',` <button class="btn pr" type="button" data-a="next">${label}</button>`);const b=fb.querySelector('[data-a=next]');if(b)b.focus()};
+ const showSol=()=>{el.querySelector('.solbox').innerHTML=`<strong>Lösungsweg</strong><ol>${t.sol.map(s=>`<li>${s}</li>`).join('')}</ol><p>Resultat: <strong>${ansTxt(t)}</strong></p>`};
+ f.addEventListener('submit',e=>{e.preventDefault();if(solved)return;const vals=ins.map(i=>i.value.trim());
+  if(vals.some(v=>!v)){fb.className='fb warn';fb.textContent='Bitte zuerst alle Felder ausfüllen.';return}
+  const r=M.check(t,vals);
+  if(r.form||r.parse){fb.className='fb warn';fb.textContent=r.msg;return}
+  if(mode==='check'){solved=true;cb(r.ok);fb.className='fb '+(r.ok?'ok':'no');fb.textContent=r.ok?'Richtig.':'Nicht ganz. Richtig wäre: '+ansTxt(t);nextBtn('Weiter');return}
+  if(r.ok){solved=true;const first=tries===0&&!tip&&!rev;record(m,true,first,mode,el);fb.className='fb ok';fb.textContent=first?M.pick(['Richtig, stark!','Genau so.','Sauber gelöst.','Richtig, weiter so.']):'Richtig.';nextBtn('Nächste Aufgabe')}
+  else{if(tries===0&&!rev)record(m,false,false,mode,el);tries++;fb.className='fb no';fb.textContent=tries>1?'Noch nicht. Schau dir die Lösung an und vergleiche Schritt für Schritt mit deinem Weg.':'Noch nicht richtig. Prüfe deine Rechnung oder hol dir einen Tipp.'}});
+ el.onclick=e=>{const b=e.target.closest('button');if(!b||!el.contains(b))return;
+  if(b.dataset.c!=null){const c=b.dataset.c==='x²'?'x^2':b.dataset.c==='−'?'-':b.dataset.c;const a=last.selectionStart!=null?last.selectionStart:last.value.length,z=last.selectionEnd!=null?last.selectionEnd:a;last.value=last.value.slice(0,a)+c+last.value.slice(z);last.focus();try{last.setSelectionRange(a+c.length,a+c.length)}catch(x){}return}
+  const a=b.dataset.a;if(a==='tip'){tip=true;el.querySelector('.tipbox').innerHTML=`<strong>Tipp:</strong> ${t.hint}`}
+  else if(a==='sol'){if(!solved&&!rev&&tries===0)record(m,false,false,mode,el);rev=true;showSol()}
+  else if(a==='next')next()};
+ if(matchMedia('(pointer:fine)').matches)ins[0].focus({preventScroll:true})}
+
+function record(m,ok,first,mode,el){const s=ms(m.id);s.n++;
+ if(ok){s.ok++;if(first){if(mode==='mod'){s.s++;s.r=false;if(s.s>=5)s.done=true}else s.r=false}}
+ else{if(mode==='mod')s.s=0;else if(s.done)s.r=true}
+ save();if(mode==='mod'){const d=el.querySelector('.dots');if(d)d.outerHTML=dotsHtml(m)}}
+
+function practice(el,gen,mode){const go=()=>{const {m,t}=gen();renderTask(el,m,t,mode,go)};go()}
+
+function showModule(id){const m=byId[id],i=all.indexOf(m),nx=all[i+1];
+ view(`<a class="back" href="#lernpfad">← Lernpfad</a><header class="mh"><span class="sid">${m.id.toUpperCase()}</span><h1>${m.title}</h1><p>${m.can}</p></header>
+ <section class="merk"><h2>Merke</h2><ul>${m.rules.map(r=>`<li>${r}</li>`).join('')}</ul></section>
+ <details class="ex"><summary>Beispiel ansehen</summary><p><strong>${m.ex.q}</strong></p><ol>${m.ex.steps.map(s=>`<li>${s}</li>`).join('')}</ol></details>
+ <section class="task" id="task" aria-label="Übungsaufgabe"></section><p><a href="#blatt" data-pre="${m.id}">Lieber auf Papier? 8 Aufgaben als Blatt →</a></p>${nx?`<a class="nextst" href="#m-${nx.id}">Nächste Station: ${nx.title} →</a>`:''}`);
+ practice($('#task'),()=>({m,t:m.gen()}),'mod')}
+
+function showMix(){const mast=all.filter(m=>st.m[m.id]&&st.m[m.id].done),pool=mast.length?mast:all.filter(m=>st.m[m.id]&&st.m[m.id].n);
+ if(!pool.length){view(`<a class="back" href="#lernpfad">← Lernpfad</a><h1>Gemischt wiederholen</h1><p>Sobald du an einer Station geübt hast, kannst du hier gemischt wiederholen.</p>`);return}
+ view(`<a class="back" href="#lernpfad">← Lernpfad</a><header class="mh"><h1>Gemischt wiederholen</h1><p>Aufgaben aus deinen ${mast.length?'gemeisterten':'begonnenen'} Stationen, bunt gemischt. Gerade das Mischen trainiert, die passende Methode selbst zu erkennen, wie in einer Prüfung.</p></header><section class="task" id="task"></section>`);
+ practice($('#task'),()=>{const m=M.pick(pool);return {m,t:m.gen()}},'mix')}
+
+const chk=()=>M.stages.filter(s=>s.id!=='D').flatMap(s=>s.mods);
+function summary(c){const ids=chk(),gaps=ids.filter(m=>c.res[m.id]===false),f=gaps[0];
+ return `<section class="res"><h2>Ergebnis vom ${new Date(c.d).toLocaleDateString('de-CH')}</h2><p>${ids.length-gaps.length} von ${ids.length} richtig.</p>${f?`<p class="rec">Starte bei <a href="#m-${f.id}">${f.id.toUpperCase()} ${f.title}</a>. Arbeite die Stationen mit ✗ der Reihe nach durch, die Stufen bauen aufeinander auf.</p>`:`<p class="rec">Keine Lücke gefunden. Weiter mit <a href="#m-d1">Stufe D</a>.</p>`}
+ <ul class="rl">${ids.map(m=>`<li class="${c.res[m.id]?'y':'n'}"><span>${c.res[m.id]?'✓':'✗'}</span><a href="#m-${m.id}">${m.id.toUpperCase()} ${m.title}</a></li>`).join('')}</ul><p class="note">Eine einzelne Aufgabe ist nur ein Hinweis. Eine Lücke bestätigt sich erst, wenn auch das Üben an der Station schwerfällt.</p></section>`}
+function showCheck(){const ids=chk();
+ const intro=`<header class="mh"><h1>Lücken-Check</h1><p>${ids.length} Aufgaben, eine pro Station der Stufen A bis C. Ohne Tipps, ein Versuch pro Aufgabe. Danach weisst du, wo du anfangen solltest. Dauer etwa 20 bis 30 Minuten, Taschenrechner erlaubt.</p></header>`;
+ view(intro+`<button class="btn pr" id="go" type="button">${st.check?'Check neu starten':'Check starten'}</button>`+(st.check?summary(st.check):''));
+ $('#go').onclick=()=>{let i=0;const res={};
+  const step=()=>{if(i>=ids.length){st.check={d:Date.now(),res};save();view(intro+summary(st.check));window.scrollTo(0,0);return}
+   const m=ids[i];view(`<header class="mh"><h1>Lücken-Check</h1><p>Aufgabe ${i+1} von ${ids.length}</p><div class="bar"><i style="width:${i/ids.length*100}%"></i></div></header><section class="task" id="task" style="margin-top:16px"></section>`);
+   renderTask($('#task'),m,m.gen(),'check',()=>{i++;step()},ok=>{res[m.id]=ok})};
+  step()}}
+
+function showOverview(){view(`<header class="mh"><h1>Überblick</h1><p>So baut die Mathematik vom Fundament bis zum Ende des 1. Semesters der 3. Bez aufeinander auf, mit den wichtigsten Regeln jeder Station. Die genaue Reihenfolge im Unterricht legt deine Lehrperson fest.</p></header>`+
+ M.stages.map(s=>`<section class="ov"><h2><b>${s.id}</b> ${s.name}</h2><p class="why">${s.why}</p>${s.mods.map(m=>`<div class="ovm"><h3><span class="sid">${m.id.toUpperCase()}</span>${m.title}</h3><ul>${m.rules.map(r=>`<li>${r}</li>`).join('')}</ul><a href="#m-${m.id}">Zur Station →</a></div>`).join('')}</section>`).join(''))}
+
+let preSel='';
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-pre]');if(a)preSel=a.dataset.pre});
+function showPaper(){
+ const opts=M.stages.map(s=>`<optgroup label="Stufe ${s.id}: ${s.name}"><option value="${s.id}">Ganze Stufe ${s.id} gemischt</option>${s.mods.map(m=>`<option value="${m.id.toUpperCase()}"${preSel===m.id?' selected':''}>${m.id.toUpperCase()} ${m.title}</option>`).join('')}</optgroup>`).join('');
+ let recent=[];try{recent=JSON.parse(localStorage.getItem(KEY+'-blatt')||'[]')}catch(e){}
+ view(`<header class="mh noprint"><h1>Auf Papier lösen</h1><p>Erstelle ein Blatt mit 8 Aufgaben, löse es auf Papier mit vollständigem Lösungsweg und gib danach nur die Resultate ein. Jedes Blatt hat einen Code. Mit dem Code entstehen genau dieselben Aufgaben wieder, auch auf einem anderen Gerät.</p></header>
+ <section class="pbox noprint"><h2>1 Blatt erstellen</h2><div class="prow"><select id="psel" aria-label="Station oder Stufe">${opts}</select><button class="btn pr" id="pnew" type="button">Blatt erstellen</button></div></section>
+ <section class="pbox noprint"><h2>2 Blatt überprüfen</h2><p>Gib den Code oben rechts auf deinem Blatt ein.</p><form class="prow" id="pchk"><input id="pcode" placeholder="z. B. C1-4821" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Blatt-Code"><button class="btn pr" type="submit">Aufgaben laden</button></form><p class="fb warn" id="perr"></p>
+ ${recent.length?`<p class="note">Zuletzt erstellt: ${recent.map(c=>`<button type="button" class="chip" data-code="${c}" style="padding:0 10px">${c}</button>`).join(' ')}</p>`:''}</section><div id="pout"></div>`);
+ preSel='';
+ $('#pnew').onclick=()=>{const code=$('#psel').value+'-'+M.ri(1000,9999);try{recent=[code,...recent.filter(c=>c!==code)].slice(0,6);localStorage.setItem(KEY+'-blatt',JSON.stringify(recent))}catch(e){}printSheet(M.sheet(code))};
+ const load=c=>{const sh=M.sheet(c);if(!sh){$('#perr').textContent='Diesen Code kenne ich nicht. Er sieht so aus: Stufe oder Station, Bindestrich, 4 Ziffern (z. B. B3-1234 oder C-5678).';return}$('#perr').textContent='';checkSheet(sh)};
+ $('#pchk').onsubmit=e=>{e.preventDefault();load($('#pcode').value)};
+ document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{$('#pcode').value=b.dataset.code;load(b.dataset.code)})}
+function sheetTitle(sh){const id=sh.code.split('-')[0].toLowerCase();const m=all.find(x=>x.id===id);const s=M.stages.find(x=>x.id===id.toUpperCase());return m?`Station ${m.id.toUpperCase()}: ${m.title}`:`Stufe ${s.id}: ${s.name}`}
+function printSheet(sh){
+ $('#pout').innerHTML=`<div class="prow noprint" style="margin-top:18px"><button class="btn pr" id="pprint" type="button">Drucken</button><span class="note">Kein Drucker? Schreib einfach den Code <strong>${sh.code}</strong> oben auf dein Blatt und löse die Aufgaben von hier ab.</span></div>
+ <article class="sheet"><div class="shd"><div><strong>Mathe-Lernpfad Bez</strong><br>${sheetTitle(sh)}</div><div class="code" aria-label="Blatt-Code">${sh.code}</div></div>
+ <div class="nm">Name: <span></span> Datum: <span></span></div><p>Löse jede Aufgabe mit Lösungsweg. Gib danach unter «Auf Papier» → «Blatt überprüfen» mit dem Code die Resultate ein.</p>
+ <ol>${sh.tasks.map(({t})=>`<li><div>${t.q}</div>${t.fig||''}</li>`).join('')}</ol></article>`;
+ $('#pprint').onclick=()=>{try{window.print()}catch(e){$('#pprint').insertAdjacentHTML('afterend','<span class="note">Drucken geht hier nicht. Nutze das Teilen-Menü des Browsers.</span>')}};
+ $('#pout').scrollIntoView({behavior:'smooth'})}
+function checkSheet(sh){
+ $('#pout').innerHTML=`<section class="pbox"><h2>${sh.code} · ${sheetTitle(sh)}</h2><p class="note">Trage deine Resultate ein. Brüche als 3/4, Potenzen als x^2. Leere Felder zählen als nicht gelöst.</p>
+ <form id="pform">${sh.tasks.map(({m,t},i)=>`<div class="pq" data-i="${i}"><div class="qq"><strong>${i+1}.</strong> ${t.q}</div>${t.fig||''}${inputs(t)}<div class="mark" aria-live="polite"></div></div>`).join('')}
+ <div class="btns"><button class="btn pr" type="submit">Alle prüfen</button></div></form><p class="rec" id="pres" hidden></p></section>`;
+ $('#pform').onsubmit=e=>{e.preventDefault();let ok=0;
+  sh.tasks.forEach(({m,t},i)=>{const box=$(`.pq[data-i="${i}"]`),vals=[...box.querySelectorAll('input')].map(x=>x.value.trim()),mk=box.querySelector('.mark');
+   const r=vals.some(v=>!v)?{ok:false,empty:true}:M.check(t,vals);
+   if(r.form||r.parse){box.className='pq';mk.textContent=r.msg;return}
+   if(r.ok)ok++;box.className='pq '+(r.ok?'y':'n');
+   mk.innerHTML=r.ok?'✓ Richtig':`✗ ${r.empty?'Nicht gelöst':'Nicht richtig'}. <details><summary>Lösungsweg ansehen</summary><ol>${t.sol.map(s=>`<li>${s}</li>`).join('')}</ol><p>Resultat: <strong>${ansTxt(t)}</strong></p></details>`;
+   if(!box.dataset.rec){box.dataset.rec='1';const s=ms(m.id);s.n++;if(r.ok){s.ok++;s.s++;if(s.s>=5)s.done=true}else s.s=0}});
+  save();const p=$('#pres');p.hidden=false;p.textContent=`${ok} von ${sh.tasks.length} richtig.${ok===sh.tasks.length?' Ausgezeichnet!':' Rechne die falschen Aufgaben mit dem Lösungsweg nochmals nach und schreib sie ins Fehlerheft.'}`;p.scrollIntoView({behavior:'smooth',block:'center'})}}
+
+function route(){const h=(location.hash||'#lernpfad').slice(1);
+ if(h.startsWith('m-')&&byId[h.slice(2)]){navOn('lernpfad');showModule(h.slice(2))}
+ else if(h==='mix'){navOn('lernpfad');showMix()}
+ else if(h==='check'){navOn('check');showCheck()}
+ else if(h==='blatt'){navOn('blatt');showPaper()}
+ else if(h==='ueberblick'){navOn('ueberblick');showOverview()}
+ else if(h==='schema'){navOn('schema');view($('#tpl-schema').innerHTML)}
+ else{navOn('lernpfad');showMap()}
+ window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
